@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative AWS SSH network path</title>
+  <desc id="desc">A conceptual flow from an approved admin subnet through routing and network controls to an EC2 instance, with IAM shown separately.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+    <style>text { font-family: Arial, Helvetica, sans-serif; fill: #172033; } .muted { fill: #526078; } .small { font-size: 15px; } .body { font-size: 18px; } .card { fill: #fff; stroke: #d7dfeb; stroke-width: 2; } .tag { font-size: 14px; font-weight: 700; letter-spacing: 1px; }</style>
+  </defs>
+  <rect width="1200" height="680" fill="#f3f6fb"/><rect width="1200" height="112" fill="#14233b"/>
+  <text x="54" y="49" fill="#fff" font-size="29" font-weight="700">SSH connectivity across VPC subnets</text>
+  <text x="54" y="82" fill="#c6d3e6" font-size="17">Conceptual POC architecture | replace with your verified topology</text>
+  <rect x="777" y="32" width="372" height="46" rx="23" fill="#fff0d6"/><text x="963" y="61" text-anchor="middle" class="tag" fill="#8a4b08">ILLUSTRATIVE ONLY | NOT A LIVE AWS CAPTURE</text>
+  <rect class="card" x="48" y="166" width="292" height="250" rx="16"/><rect x="48" y="166" width="292" height="12" rx="6" fill="#3b82f6"/>
+  <circle cx="87" cy="218" r="20" fill="#dbeafe"/><text x="87" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">1</text><text x="119" y="225" font-size="22" font-weight="700">Approved source</text>
+  <text x="76" y="277" class="body">Admin host / client</text><text x="76" y="311" class="small muted">Admin subnet</text><line x1="76" y1="334" x2="312" y2="334" stroke="#e2e8f0"/>
+  <text x="76" y="369" class="small muted">Source CIDR: &lt;approved range&gt;</text><text x="76" y="395" class="small muted">Access method: &lt;approved path&gt;</text>
+  <rect class="card" x="454" y="166" width="292" height="250" rx="16"/><rect x="454" y="166" width="292" height="12" rx="6" fill="#8b5cf6"/>
+  <circle cx="493" cy="218" r="20" fill="#ede9fe"/><text x="493" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#6d28d9">2</text><text x="525" y="225" font-size="22" font-weight="700">Network controls</text>
+  <text x="482" y="277" class="body">Routes in both directions</text><text x="482" y="311" class="body">Network ACLs allow flow</text><line x1="482" y1="334" x2="718" y2="334" stroke="#e2e8f0"/>
+  <text x="482" y="369" class="small muted">Security group: TCP/22</text><text x="482" y="395" class="small muted">Source: approved CIDR only</text>
+  <rect class="card" x="860" y="166" width="292" height="250" rx="16"/><rect x="860" y="166" width="292" height="12" rx="6" fill="#10b981"/>
+  <circle cx="899" cy="218" r="20" fill="#d1fae5"/><text x="899" y="225" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">3</text><text x="931" y="225" font-size="22" font-weight="700">Target EC2</text>
+  <text x="888" y="277" class="body">Instance in target subnet</text><text x="888" y="311" class="body">Linux account + SSH key</text><line x1="888" y1="334" x2="1124" y2="334" stroke="#e2e8f0"/>
+  <text x="888" y="369" class="small muted">sshd listens on TCP/22</text><text x="888" y="395" class="small muted">Target: &lt;private IP or DNS&gt;</text>
+  <line x1="348" y1="290" x2="441" y2="290" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/><text x="394" y="273" text-anchor="middle" class="small muted">SSH</text>
+  <line x1="754" y1="290" x2="847" y2="290" stroke="#64748b" stroke-width="4" marker-end="url(#arrow)"/><text x="801" y="273" text-anchor="middle" class="small muted">TCP/22</text>
+  <rect x="48" y="456" width="1104" height="94" rx="14" fill="#e9f1ff" stroke="#bfd3fb" stroke-width="2"/>
+  <text x="78" y="493" font-size="20" font-weight="700" fill="#1e3a8a">Keep IAM separate from packet flow</text><text x="78" y="525" class="body" fill="#334155">IAM authorizes AWS API actions; it does not create routes or open inbound SSH.</text>
+  <rect x="48" y="578" width="1104" height="54" rx="12" fill="#fff" stroke="#d7dfeb"/><text x="600" y="612" text-anchor="middle" class="body" font-weight="700">Source → routes / NACLs → security group → sshd → Linux user</text>
+  <text x="600" y="657" text-anchor="middle" class="small muted">No account IDs, real addresses, or live deployment results are represented.</text>
+</svg>
