@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative SSH connectivity validation flow</title>
+  <desc id="desc">A four-step checklist for validating routes, TCP port 22, SSH authentication, and remote identity. No steps are marked as passed.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#77849a"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .muted { fill: #526078; }
+      .card { fill: #fff; stroke: #d7dfeb; stroke-width: 2; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 15px; fill: #d7e3f4; }
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#f3f6fb"/>
+  <rect width="1200" height="112" fill="#14233b"/>
+  <text x="52" y="49" fill="#fff" font-size="29" font-weight="700">SSH validation checklist</text>
+  <text x="52" y="82" fill="#c6d3e6" font-size="17">One approved source and one explicitly specified EC2 target</text>
+  <rect x="777" y="32" width="372" height="46" rx="23" fill="#fff0d6"/>
+  <text x="963" y="61" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="1" fill="#8a4b08">ILLUSTRATIVE ONLY | NO TEST RUN SHOWN</text>
+
+  <rect class="card" x="44" y="155" width="260" height="285" rx="15"/>
+  <circle cx="83" cy="199" r="19" fill="#dbeafe"/>
+  <text x="83" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">1</text>
+  <text x="113" y="206" font-size="21" font-weight="700">Check route</text>
+  <text x="70" y="248" font-size="15" class="muted">From the approved source:</text>
+  <rect x="64" y="270" width="220" height="66" rx="9" fill="#14233b"/>
+  <text x="78" y="296" class="mono">ip route get</text>
+  <text x="78" y="319" class="mono">&lt;target-private-ip&gt;</text>
+  <text x="70" y="377" font-size="15" font-weight="700" fill="#3b5b8d">VERIFY</text>
+  <text x="70" y="404" font-size="14" class="muted">Source + return paths</text>
+  <line x1="310" y1="295" x2="336" y2="295" stroke="#77849a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect class="card" x="342" y="155" width="260" height="285" rx="15"/>
+  <circle cx="381" cy="199" r="19" fill="#ede9fe"/>
+  <text x="381" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#6d28d9">2</text>
+  <text x="411" y="206" font-size="21" font-weight="700">Check TCP/22</text>
+  <text x="368" y="248" font-size="15" class="muted">Test only the given host:</text>
+  <rect x="362" y="270" width="220" height="66" rx="9" fill="#14233b"/>
+  <text x="376" y="296" class="mono">nc -vz -w 5</text>
+  <text x="376" y="319" class="mono">&lt;target-ip&gt; 22</text>
+  <text x="368" y="377" font-size="15" font-weight="700" fill="#3b5b8d">VERIFY</text>
+  <text x="368" y="404" font-size="14" class="muted">SG, NACL, firewall, sshd</text>
+  <line x1="608" y1="295" x2="634" y2="295" stroke="#77849a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect class="card" x="640" y="155" width="260" height="285" rx="15"/>
+  <circle cx="679" cy="199" r="19" fill="#fef3c7"/>
+  <text x="679" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#a16207">3</text>
+  <text x="709" y="206" font-size="21" font-weight="700">Check SSH auth</text>
+  <text x="666" y="248" font-size="15" class="muted">Use expected account/key:</text>
+  <rect x="660" y="270" width="220" height="66" rx="9" fill="#14233b"/>
+  <text x="674" y="296" class="mono">ssh -vv -o</text>
+  <text x="674" y="319" class="mono">ConnectTimeout=8 ...</text>
+  <text x="666" y="377" font-size="15" font-weight="700" fill="#3b5b8d">VERIFY</text>
+  <text x="666" y="404" font-size="14" class="muted">User, key, file permissions</text>
+  <line x1="906" y1="295" x2="932" y2="295" stroke="#77849a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect class="card" x="938" y="155" width="218" height="285" rx="15"/>
+  <circle cx="977" cy="199" r="19" fill="#d1fae5"/>
+  <text x="977" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">4</text>
+  <text x="1007" y="206" font-size="20" font-weight="700">Verify host</text>
+  <text x="964" y="248" font-size="15" class="muted">After trusted login:</text>
+  <rect x="958" y="270" width="178" height="66" rx="9" fill="#14233b"/>
+  <text x="972" y="296" class="mono">hostname</text>
+  <text x="972" y="319" class="mono">id</text>
+  <text x="964" y="377" font-size="15" font-weight="700" fill="#3b5b8d">RECORD</text>
+  <text x="964" y="404" font-size="14" class="muted">Sanitized result only</text>
+
+  <rect x="44" y="477" width="1112" height="102" rx="14" fill="#e9f1ff" stroke="#bfd3fb" stroke-width="2"/>
+  <text x="72" y="516" font-size="20" font-weight="700" fill="#1e3a8a">Stop at the failing layer</text>
+  <text x="72" y="548" font-size="17" fill="#334155">Timeout: routing / filters | Refused: service / host firewall | Publickey: account / key / permissions</text>
+  <text x="600" y="618" text-anchor="middle" font-size="15" class="muted">Commands are examples only. This graphic does not represent a completed connectivity test.</text>
+</svg>
