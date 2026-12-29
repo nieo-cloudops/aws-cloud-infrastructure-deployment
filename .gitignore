@@ -1,0 +1,13 @@
+# SSH private keys and credentials
+*.pem
+*.key
+id_rsa
+id_ed25519
+.env
+.env.*
+!.env.example
+
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
