@@ -1,4 +1,4 @@
-# AWS EC2, VPC, and IAM Connectivity POC
+# AWS Cloud Infrastructure Deployment
 
 A portfolio-friendly proof of concept documenting EC2 access setup, Linux host administration, and SSH connectivity troubleshooting across VPC subnets.
 
