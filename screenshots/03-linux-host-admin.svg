@@ -3,7 +3,7 @@
   <desc id="desc">A conceptual checklist covering Linux users, SSH key permissions, sshd configuration validation, and package management.</desc>
   <defs>
     <style>
-      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      text { font-family: Arial, Helvetica, sans-serif; }
       .muted { fill: #526078; }
       .card { fill: #fff; stroke: #d7dfeb; stroke-width: 2; }
       .mono { font-family: Consolas, "Courier New", monospace; font-size: 15px; fill: #d7e3f4; }
