@@ -15,9 +15,9 @@
     </style>
   </defs>
   <rect width="1200" height="680" fill="#f3f6fb"/>
-  <rect x="0" y="0" width="1200" height="112" fill="#14233b"/>
-  <text x="54" y="49" fill="#fff" font-size="29" font-weight="700">SSH connectivity across VPC subnets</text>
-  <text x="54" y="82" fill="#c6d3e6" font-size="17">Conceptual POC architecture | replace with your verified topology</text>
+  <rect x="0" y="0" width="1200" height="112" fill="#dbeafe"/>
+  <text x="54" y="49" fill="#14233b" font-size="29" font-weight="700">SSH connectivity across VPC subnets</text>
+  <text x="54" y="82" fill="#334155" font-size="17">Conceptual POC architecture | replace with your verified topology</text>
   <rect x="777" y="32" width="372" height="46" rx="23" fill="#fff0d6"/>
   <text x="963" y="61" text-anchor="middle" class="tag" fill="#8a4b08">ILLUSTRATIVE ONLY | NOT A LIVE AWS CAPTURE</text>
 

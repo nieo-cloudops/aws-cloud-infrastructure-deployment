@@ -10,9 +10,9 @@
     </style>
   </defs>
   <rect width="1200" height="650" fill="#f3f6fb"/>
-  <rect width="1200" height="112" fill="#14233b"/>
-  <text x="52" y="49" fill="#fff" font-size="29" font-weight="700">Linux EC2 host administration</text>
-  <text x="52" y="82" fill="#c6d3e6" font-size="17">Illustrative workflow | use your distro's documented commands</text>
+  <rect width="1200" height="112" fill="#dbeafe"/>
+  <text x="52" y="49" fill="#14233b" font-size="29" font-weight="700">Linux EC2 host administration</text>
+  <text x="52" y="82" fill="#334155" font-size="17">Illustrative workflow | use your distro's documented commands</text>
   <rect x="777" y="32" width="372" height="46" rx="23" fill="#fff0d6"/>
   <text x="963" y="61" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="1" fill="#8a4b08">ILLUSTRATIVE ONLY | NOT A TERMINAL CAPTURE</text>
 
