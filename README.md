@@ -21,24 +21,44 @@ The diagram shows the access path to validate. It is intentionally generic: use 
 | Approved admin source        |      | Target EC2 instance       |
 | (admin subnet / client host) |----->| target subnet in a VPC    |
 +------------------------------+ SSH +---------------------------+
-                 |                    ^
-                 +--> routes, NACLs, --+
-                      security group
+                   |                    ^
+                   +--> routes, NACLs, --+
+                        security group
 ```
 
 For SSH, the target instance's security group should allow TCP/22 only from the approved admin source CIDR or security group. If the source and target are in different VPCs, verify that the required routing connection exists and that both sides have return routes.
+
+## POC visuals
+
+These are illustrative diagrams created for this repository, not screenshots from a live AWS account or proof that a deployment or connectivity test succeeded.
+
+### Network path
+
+![Illustrative SSH network path](screenshots/01-network-path.svg)
+
+### SSH validation checklist
+
+![Illustrative SSH validation checklist](screenshots/02-ssh-validation.svg)
+
+### Linux host administration
+
+![Illustrative Linux host administration checklist](screenshots/03-linux-host-admin.svg)
 
 ## Repository contents
 
 ```text
 .
-|-- README.md
-|-- docs/
-|   |-- deployment-runbook.md
-|   |-- evidence-checklist.md
-|   `-- troubleshooting.md
-`-- scripts/
-    `-- verify-ssh.sh
+├── README.md
+├── docs/
+│   ├── deployment-runbook.md
+│   ├── evidence-checklist.md
+│   └── troubleshooting.md
+├── screenshots/
+│   ├── 01-network-path.svg
+│   ├── 02-ssh-validation.svg
+│   └── 03-linux-host-admin.svg
+└── scripts/
+    └── verify-ssh.sh
 ```
 
 ## Prerequisites
